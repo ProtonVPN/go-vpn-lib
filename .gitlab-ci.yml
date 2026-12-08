@@ -52,6 +52,7 @@ build android:
     - export ANDROID_HOME=$ANDROID_SDK_ROOT
     - export ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.1.13356709
     - export GOPRIVATE=gitlab.protontech.ch
+    - git config --global url."git@gitlab.protontech.ch:".insteadOf "https://gitlab.protontech.ch/"
     - cd ..
     - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@$GOMOBILE_BUILD_REPO
     - cd gomobile-build-script
@@ -128,9 +129,10 @@ sync-app:
   only:
     refs:
       - master
-  variables:
-    OAUTH_URL: "https://oauth2:${GITHUB_CLI_TOKEN}@github.com/ProtonVPN/go-vpn-lib.git"
+  before_script:
+    - !reference [ default, before_script ]
+    - apt update && apt-get install -y connect-proxy
   script:
-    - git remote add public $OAUTH_URL
+    - git remote add public $PUBLIC_REPO_URL
     - git fetch origin master
     - git push public origin/master:master -f
