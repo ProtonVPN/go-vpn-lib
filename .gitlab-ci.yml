@@ -29,7 +29,7 @@ test:
     - go test $MODULES
 
 build android:
-  image: ${PROTON_CI_REGISTRY}/android-shared/docker-android/oci-ndk:v2.1.8
+  image: ${PROTON_CI_REGISTRY}/android-shared/docker-android/api34-ndk:v2.4.0
   stage: build
   tags:
     - shared-medium
@@ -72,7 +72,7 @@ build android:
       - $ARTIFACTS_DIR/*
 
 publish android:
-  image: ${PROTON_CI_REGISTRY}/android-shared/docker-android/oci-ndk:v2.1.8
+  image: ${PROTON_CI_REGISTRY}/android-shared/docker-android/api34-ndk:v2.4.0
   stage: publish
   variables:
      ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: $SIGNING_PASSWORD
@@ -123,7 +123,7 @@ build iOS:
       - $ARTIFACTS_DIR/*
 
 sync-app:
-  image: ${PROTON_CI_REGISTRY}/android-shared/docker-android/oci-ndk:v2.1.8
+  image: ${PROTON_CI_REGISTRY}/android-shared/docker-android/api34-ndk:v2.4.0
   cache: {}
   stage: mirror
   only:
