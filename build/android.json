@@ -25,13 +25,6 @@
         "version":"v2.9.0-proton.1"
       },
       "packages": ["crypto", "armor", "constants", "models", "subtle", "helper"]
-    },
-    {
-      "module": {
-        "path": "github.com/ProtonVPN/go-vpn-lib.git",
-        "version": "v0.0.0"
-      },
-      "packages": ["ed25519", "localAgent", "vpnPing"]
     }
   ],
   "replacements": [
